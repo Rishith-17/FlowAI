@@ -1,0 +1,89 @@
+{
+  "productName": "FlowAI",
+  "version": "0.1.0",
+  "identifier": "com.flowai.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "FlowAI",
+        "width": 340,
+        "height": 80,
+        "resizable": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "transparent": true,
+        "visible": true,
+        "focus": false,
+        "center": true,
+        "shadow": false
+      },
+      {
+        "label": "settings",
+        "title": "FlowAI Settings",
+        "width": 900,
+        "height": 650,
+        "resizable": true,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "transparent": false,
+        "visible": false,
+        "focus": true,
+        "center": true,
+        "url": "/settings.html"
+      },
+      {
+        "label": "result",
+        "title": "FlowAI Result",
+        "width": 900,
+        "height": 650,
+        "resizable": true,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "transparent": false,
+        "visible": false,
+        "focus": true,
+        "center": true,
+        "url": "/result.html"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src http://127.0.0.1:11434"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/whisper-sidecar"
+    ],
+    "resources": [
+      "resources/bundled_models/small.en/*"
+    ],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com",
+      "nsis": {
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}
